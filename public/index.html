@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Uygulaması</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <script type="module" src="https://unpkg.com/@splinetool/viewer@1.11.4/build/spline-viewer.js"></script>
+<spline-viewer 
+    id="spline-bg" 
+    loading-anim-type="spinner-small-dark" url="https://prod.spline.design/91dNDN-06Wr9qY8S/scene.splinecode">
+</spline-viewer>
+  <div class="chat-container">
+    <h2>Chat Uygulaması</h2>
+
+    <div id="user-selection">
+      <label for="username">İsminizi girin:</label>
+      <input type="text" id="username" placeholder="İsim girin">
+      <button id="start-chat">Başla</button>
+    </div>
+
+    <div id="chat-box" style="display: none;">
+      <div id="messages" class="messages"></div>
+    
+      <form id="message-form">
+        <input type="text" id="message-input" placeholder="Mesajınızı yazın..." required>
+        <button type="submit">Gönder</button>
+      </form>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

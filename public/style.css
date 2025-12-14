@@ -1,0 +1,244 @@
+/* Genel Stil */
+body {
+  font-family: 'Arial', sans-serif;
+/*  background: 
+    linear-gradient(to right, #A7C7E7, #D4A5D6),
+    repeating-radial-gradient(
+      circle at 10% 20%,
+      rgba(0, 0, 0, 0.02),
+      rgba(0, 0, 0, 0.02) 2px,
+      transparent 4px,
+      transparent 40px
+    ),
+    repeating-radial-gradient(
+      circle at 90% 80%,
+      rgba(0, 0, 0, 0.015),
+      rgba(0, 0, 0, 0.015) 1px,
+      transparent 3px,
+      transparent 30px
+    );
+  background-blend-mode: overlay;
+  background-size: cover; */
+  background-color: #01020a;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+/* Chat Kutusu */
+.chat-container {
+  width: 500px;
+  height: 750px;
+  background: rgba(255, 255, 255, 0.20);
+  border: 2px solid #6C63FF;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  position: relative;
+  z-index: 1;
+  animation: pulseBorder 2s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+  0%, 100% {
+    border-color: #ffffff;
+  }
+  25% {
+    border-color: #D4A5D6;
+  }
+  50% {
+    border-color: #5C6BC0;
+  }
+}
+
+.chat-container:hover {
+  transform: scale(1.01); /* Büyüme efekti */
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3); /* Daha büyük gölge */
+  /* DİKKAT! blur tekrar yazılmadı, yani değişmez! */
+}
+
+h2 {
+  text-align: center;
+  color: #5C6BC0;
+  font-size: 28px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  border-bottom: 2.5px solid #5C6BC0;
+  padding-bottom: 15px;
+  animation: pulseBorderBottom 2s ease-in-out infinite;
+}
+
+@keyframes pulseBorderBottom {
+  0%, 100% {
+    border-bottom-color: #ffffff;
+  }
+  25% {
+    border-bottom-color: #D4A5D6;
+  }
+  50% {
+    border-bottom-color: #5C6BC0;
+  }
+}
+
+/* Kullanıcı Girişi */
+#user-selection {
+  text-align: center;
+  padding: 20px;
+}
+
+#username {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  width: 80%;
+  margin-bottom: 10px;
+}
+
+/* Butonlar */
+button {
+  padding: 10px 15px;
+  background-color: #5C6BC0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #3f51b5;
+}
+
+/* Mesaj Alanı */
+.messages {
+  max-height: 540px;
+  overflow-y: auto;
+  margin-bottom: 30px;
+  padding: 0 10px;
+  margin-top: 10px;
+  box-shadow:  rgba(0, 0, 0, 0.05); /* çok yumuşak gölge */
+  border-radius: 20px; /* istersen köşeleri de biraz yuvarlayalım */
+}
+
+
+/* Mesaj kutuları */
+.message {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 10px;
+}
+
+.message.mine {
+  justify-content: flex-end;
+}
+
+.bubble {
+  background-color: #E3F2FD;
+  padding: 12px 15px;
+  border-radius: 15px;
+  max-width: 80%;
+  word-wrap: break-word;
+  margin-bottom: 5px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  font-size: 16px;
+}
+
+.message.mine .bubble {
+  background-color: #FFEB3B;
+  color: #333;
+}
+
+.bubble strong {
+  color: #3f51b5;
+  font-weight: bold;
+}
+
+/* Zaman */
+.time {
+  font-size: 12px;
+  color: #888;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* Mesaj Gönderme Formu */
+#message-form,
+#file-form {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+/* Mesaj inputu */
+#message-input {
+  padding: 10px;
+  width: 75%;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  margin-right: 10px;
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+/* Dosya inputu */
+#file-input {
+  width: 75%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  margin-right: 10px;
+}
+
+/* Butonlar */
+button {
+  background-color: #5C6BC0;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 10px 15px;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #3f51b5;
+}
+
+button[type="submit"] {
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #45a049;
+  transform: scale(1.05);
+}
+#spline-bg {
+    /* Ekrana sabitle ve tam ekran yap */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Ve senin dediğin gibi, en arkaya gönder */
+    z-index: -1;
+}
